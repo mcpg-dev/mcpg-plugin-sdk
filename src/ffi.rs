@@ -642,7 +642,7 @@ pub trait SyncWatchStrategyPlugin: Send + Sync + 'static {
     /// opaque handle the host will pass back to `cancel`.
     ///
     /// `emit_event` is a closure the macro constructs around the
-    /// host's `WatchEventSinkRef` — plugin authors call it as a
+    /// host's `EventSinkRef` — plugin authors call it as a
     /// normal Rust closure; no `unsafe` needed.
     fn watch(
         &self,

@@ -968,7 +968,7 @@ macro_rules! __mcpg_decl_watch_strategy_entity {
             handle: ::mcpg_plugin_protocol::abi::RPluginHandle,
             uri: $crate::abi_stable::std_types::RString,
             spec_json: $crate::abi_stable::std_types::RString,
-            sink: ::mcpg_plugin_protocol::abi::WatchEventSinkRef,
+            sink: ::mcpg_plugin_protocol::abi::EventSinkRef,
         ) -> ::mcpg_plugin_protocol::abi::StreamHandle {
             // `watch` returns the canonical `StreamHandle`. Structured
             // `WatchError`s flow through `error_json` instead of
@@ -979,7 +979,7 @@ macro_rules! __mcpg_decl_watch_strategy_entity {
                     ::serde_json::from_str(spec_json.as_str()).unwrap_or(::serde_json::Value::Null);
 
                 // Wrap the host's FFI sink into a Rust closure the
-                // plugin can call freely. `WatchEventSinkRef` is
+                // plugin can call freely. `EventSinkRef` is
                 // `Copy`, so capturing by value into the closure is
                 // cheap + avoids lifetime issues across threads.
                 let emit_event: ::std::boxed::Box<dyn Fn(&str) + Send + Sync + 'static> =
